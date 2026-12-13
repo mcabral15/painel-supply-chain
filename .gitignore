@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Power BI (arquivos temporários)
+*.pbix.bak
+~$*
+
+# Sistema
+Thumbs.db
+desktop.ini
