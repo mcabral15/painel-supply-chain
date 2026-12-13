@@ -1,0 +1,21 @@
+﻿id_produto;sku;nome;categoria;id_fornecedor;custo_unitario
+1;CAP-001;Cápsula Origem Brasil;Cápsula;1;18,50
+2;CAP-002;Cápsula Origem Colômbia;Cápsula;1;19,90
+3;CAP-003;Cápsula Intenso 10;Cápsula;2;17,80
+4;CAP-004;Cápsula Intenso 12;Cápsula;2;18,20
+5;CAP-005;Cápsula Descafeinado;Cápsula;2;19,40
+6;CAP-006;Cápsula Baunilha;Cápsula;1;20,10
+7;GRA-001;Café em Grãos Tradicional 1kg;Café em grãos;1;54,00
+8;GRA-002;Café em Grãos Especial 500g;Café em grãos;2;42,00
+9;GRA-003;Café Moído Suave 500g;Café em grãos;2;24,00
+10;EMB-001;Copo Descartável 200ml (pct 50);Embalagem;3;9,80
+11;EMB-002;Tampa para Copo 200ml (pct 50);Embalagem;3;7,40
+12;EMB-003;Sacola Kraft (pct 25);Embalagem;3;12,50
+13;EMB-004;Mexedor de Madeira (cx 500);Embalagem;3;15,00
+14;ACE-001;Xícara de Espresso 80ml;Acessório;4;14,00
+15;ACE-002;Xícara de Cappuccino 200ml;Acessório;4;19,00
+16;ACE-003;Copo Térmico 300ml;Acessório;4;35,00
+17;DOC-001;Biscoito Amanteigado 100g;Doce;5;4,20
+18;DOC-002;Cookie de Chocolate 80g;Doce;5;5,10
+19;DOC-003;Chocolate 70% 25g;Doce;5;3,60
+20;DOC-004;Brownie 60g;Doce;5;4,80
