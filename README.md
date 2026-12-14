@@ -1,0 +1,157 @@
+# Painel de Supply Chain (Power BI + MySQL)
+
+Painel em Power BI que acompanha um centro de distribuição (CD) de uma rede fictícia de cafeterias, a Café Lumen. O CD compra de 5 fornecedores e abastece 4 lojas toda segunda-feira. O período vai de janeiro a novembro de 2026.
+
+## Objetivo
+
+Trabalho com estoque e queria um projeto que mostrasse os dois lados da operação: o fornecedor entregando para o CD e o CD atendendo as lojas. A pergunta que o painel responde é simples: quando falta produto na loja, de onde vem o problema?
+
+Os indicadores são:
+
+- **OTIF** (On Time In Full): percentual de pedidos de compra que chegaram no prazo e completos.
+- **Lead time**: quantos dias o fornecedor levou para entregar, comparado com o prazo combinado.
+- **Nível de serviço**: de tudo o que as lojas pediram, quanto o CD conseguiu mandar.
+- **Valor do estoque**: saldo do CD no fim de cada mês, multiplicado pelo custo.
+
+Todos os dados são fictícios. Eles são gerados por um script com semente fixa, então sempre saem iguais.
+
+## Tecnologias
+
+- Power BI Desktop (Power Query, DAX e modelo estrela)
+- MySQL 8.4 (estrutura do banco e consultas para conferir os números)
+- Python (só para gerar os dados fictícios)
+
+## Modelo do banco
+
+```mermaid
+erDiagram
+    fornecedor ||--o{ produto : fornece
+    produto ||--o{ pedido_compra : "é comprado em"
+    produto ||--o{ pedido_loja : "é pedido em"
+    loja ||--o{ pedido_loja : faz
+    produto ||--o{ estoque_diario : "tem saldo em"
+
+    fornecedor {
+        int id_fornecedor PK
+        varchar nome
+        varchar cidade
+        int prazo_combinado
+    }
+    produto {
+        int id_produto PK
+        varchar sku
+        varchar nome
+        varchar categoria
+        int id_fornecedor FK
+        decimal custo_unitario
+    }
+    loja {
+        int id_loja PK
+        varchar nome
+        varchar cidade
+    }
+    pedido_compra {
+        int id_pedido PK
+        varchar numero
+        int id_produto FK
+        date data_pedido
+        date data_prevista
+        date data_recebimento
+        int qtd_pedida
+        int qtd_recebida
+    }
+    pedido_loja {
+        int id_pedido_loja PK
+        date data_pedido
+        int id_loja FK
+        int id_produto FK
+        int qtd_solicitada
+        int qtd_atendida
+    }
+    estoque_diario {
+        date data PK
+        int id_produto PK
+        int saldo_final
+    }
+```
+
+No Power BI o modelo é o mesmo, com uma tabela `Calendario` a mais, criada em DAX. Ela liga as três tabelas de fato pela data. As tabelas de fato (`pedido_compra`, `pedido_loja` e `estoque_diario`) ficam no meio e as dimensões em volta, no formato de modelo estrela.
+
+## Estrutura
+
+```
+painel-supply-chain/
+├── painel-supply-chain.pbip          abre o painel no Power BI Desktop
+├── painel-supply-chain.SemanticModel modelo: tabelas, relacionamentos e medidas DAX (em texto)
+├── painel-supply-chain.Report        páginas e visuais do relatório
+├── dados/                            CSVs que o Power BI importa
+├── sql/
+│   ├── 01_estrutura.sql              criação do banco no MySQL
+│   ├── 02_dados.sql                  mesmos dados dos CSVs
+│   └── 03_indicadores.sql            consultas usadas para conferir o painel
+├── scripts/gerar_dados.py            gera os dados fictícios
+├── docs/resultados-indicadores.txt   saída das consultas do 03
+└── prints/
+```
+
+Salvei o painel no formato de projeto do Power BI (`.pbip`) em vez de `.pbix`. Assim o modelo e as medidas ficam em arquivos de texto, e dá para ver no GitHub o que mudou em cada commit.
+
+## Como executar
+
+**Power BI**
+
+1. Clone o repositório.
+2. Abra `painel-supply-chain.pbip` no Power BI Desktop.
+3. Se a pasta for diferente de `C:\portfolio\painel-supply-chain`, mude o parâmetro `PastaDados`: Página Inicial > Transformar dados > Editar parâmetros. Ele precisa apontar para a pasta `dados`, com a barra no final.
+4. Clique em **Atualizar**.
+
+**MySQL (opcional, para conferir os números)**
+
+```sql
+SOURCE sql/01_estrutura.sql;
+SOURCE sql/02_dados.sql;
+SOURCE sql/03_indicadores.sql;
+```
+
+Para gerar os dados de novo: `python scripts/gerar_dados.py`.
+
+## Exemplos de resultado
+
+**Visão geral**
+
+![Visão geral](prints/visao-geral.png)
+
+**Fornecedores**
+
+![Fornecedores](prints/fornecedores.png)
+
+**Estoque e lojas**
+
+![Estoque e lojas](prints/estoque-lojas.png)
+
+Conferi cada medida do painel com uma consulta no MySQL, e os números bateram:
+
+| Indicador | Power BI | MySQL |
+|---|---|---|
+| OTIF geral | 58,4% | 58,4% |
+| OTIF do Café Vale Verde | 40,4% | 40,4% |
+| Lead time médio | 8,4 dias | 8,4 dias |
+| Nível de serviço às lojas | 97,3% | 97,3% |
+| Unidades não atendidas | 1.297 | 1.297 |
+| Valor do estoque em 30/11 | R$ 17 mil | R$ 17.213,50 |
+
+O que os dados mostram: o Café Vale Verde tem o pior OTIF, atrasa em média 2,2 dias e responde por 76% das unidades que faltaram nas lojas. Março foi o pior mês de atendimento, com 94,1%. Uma ação possível seria aumentar o estoque de segurança dos produtos desse fornecedor ou renegociar o prazo com ele.
+
+## O que aprendi
+
+- Diferença entre medir o fornecedor (OTIF, lead time) e medir o CD (nível de serviço), e como um afeta o outro.
+- Montar um modelo estrela e uma tabela calendário para filtrar várias tabelas de fato pelo mesmo mês.
+- Quando usar coluna no Power Query (regra de cada linha, como "chegou no prazo") e quando usar medida DAX (conta que muda com o filtro).
+- Que estoque é uma foto: o valor do estoque não pode ser somado entre os dias, então a medida pega só o último dia do período.
+- Conferir os números do painel com SQL antes de confiar neles.
+
+## Próximos passos
+
+- Calcular a cobertura de estoque em dias dentro do Power BI (hoje ela só está no SQL).
+- Conectar o Power BI direto no MySQL em vez de usar os CSVs.
+- Adicionar uma dica de ferramenta com o lead time ao passar o mouse sobre o fornecedor.
