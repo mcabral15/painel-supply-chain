@@ -2,9 +2,11 @@
 __pycache__/
 *.pyc
 
-# Power BI (arquivos temporários)
+# Power BI (arquivos temporários e configurações locais)
 *.pbix.bak
 ~$*
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
 
 # Sistema
 Thumbs.db
