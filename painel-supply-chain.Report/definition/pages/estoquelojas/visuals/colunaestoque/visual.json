@@ -6,7 +6,7 @@
     "y": 80,
     "z": 0,
     "height": 300,
-    "width": 520,
+    "width": 420,
     "tabOrder": 0
   },
   "visual": {
@@ -52,6 +52,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

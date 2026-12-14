@@ -3,9 +3,9 @@
   "name": "barraotif",
   "position": {
     "x": 660,
-    "y": 235,
+    "y": 270,
     "z": 0,
-    "height": 465,
+    "height": 430,
     "width": 600,
     "tabOrder": 0
   },
@@ -70,6 +70,21 @@
         ]
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -84,7 +99,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OTIF por fornecedor'"
+                  "Value": "'OTIF por fornecedor (passe o mouse para ver o detalhe)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dicafornecedor'"
                 }
               }
             }

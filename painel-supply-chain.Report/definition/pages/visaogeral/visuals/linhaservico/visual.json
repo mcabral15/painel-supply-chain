@@ -3,9 +3,9 @@
   "name": "linhaservico",
   "position": {
     "x": 20,
-    "y": 235,
+    "y": 270,
     "z": 0,
-    "height": 465,
+    "height": 430,
     "width": 620,
     "tabOrder": 0
   },
@@ -52,6 +52,41 @@
           ]
         }
       }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.9D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

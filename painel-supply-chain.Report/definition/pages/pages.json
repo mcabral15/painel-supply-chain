@@ -3,7 +3,8 @@
   "pageOrder": [
     "visaogeral",
     "fornecedores",
-    "estoquelojas"
+    "estoquelojas",
+    "dicafornecedor"
   ],
   "activePageName": "visaogeral"
 }

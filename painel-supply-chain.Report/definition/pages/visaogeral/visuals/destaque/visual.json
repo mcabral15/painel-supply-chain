@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "destaque",
+  "position": {
+    "x": 20,
+    "y": 222,
+    "z": 0,
+    "width": 1240,
+    "height": 40,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Destaque do período: o Café Vale Verde tem o pior OTIF (40,4%) e responde por 76% das unidades que faltaram nas lojas. Março foi o pior mês de atendimento (94,1%).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
