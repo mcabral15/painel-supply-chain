@@ -1,0 +1,51 @@
+table fornecedor
+	lineageTag: 46eb8823-c4b2-43e5-aa27-1ccea4e23989
+
+	column id_fornecedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5adcd470-14b7-4baf-9c2f-2a62c6297183
+		summarizeBy: none
+		sourceColumn: id_fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 9ef59a30-dd37-428b-af91-ba8c17fc4841
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 5f76c00e-6d73-4f12-a9fa-8818d4b13e67
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column prazo_combinado
+		dataType: int64
+		formatString: 0
+		lineageTag: d1a35dfb-e069-493f-a28e-b5b609d5b98b
+		summarizeBy: none
+		sourceColumn: prazo_combinado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fornecedor = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "fornecedor.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_fornecedor", Int64.Type}, {"nome", type text}, {"cidade", type text}, {"prazo_combinado", Int64.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "colunaestoque",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 0,
+    "height": 300,
+    "width": 520,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Nome do mês"
+                }
+              },
+              "queryRef": "Calendario.Nome do mês",
+              "nativeQueryRef": "Calendario_Nome do mês",
+              "active": true,
+              "displayName": "Mês"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "estoque_diario"
+                    }
+                  },
+                  "Property": "Valor do Estoque"
+                }
+              },
+              "queryRef": "estoque_diario.Valor do Estoque",
+              "nativeQueryRef": "estoque_diario_Valor do Estoque"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor do estoque no fim de cada mês'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

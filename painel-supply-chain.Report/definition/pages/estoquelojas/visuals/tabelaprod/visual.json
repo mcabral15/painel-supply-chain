@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tabelaprod",
+  "position": {
+    "x": 560,
+    "y": 80,
+    "z": 0,
+    "height": 300,
+    "width": 700,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "produto"
+                    }
+                  },
+                  "Property": "sku"
+                }
+              },
+              "queryRef": "produto.sku",
+              "nativeQueryRef": "produto_sku",
+              "displayName": "SKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "produto"
+                    }
+                  },
+                  "Property": "nome"
+                }
+              },
+              "queryRef": "produto.nome",
+              "nativeQueryRef": "produto_nome",
+              "displayName": "Produto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fornecedor"
+                    }
+                  },
+                  "Property": "nome"
+                }
+              },
+              "queryRef": "fornecedor.nome",
+              "nativeQueryRef": "fornecedor_nome",
+              "displayName": "Fornecedor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_loja"
+                    }
+                  },
+                  "Property": "Unidades Não Atendidas"
+                }
+              },
+              "queryRef": "pedido_loja.Unidades Não Atendidas",
+              "nativeQueryRef": "pedido_loja_Unidades Não Atendidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_loja"
+                    }
+                  },
+                  "Property": "% Nível de Serviço"
+                }
+              },
+              "queryRef": "pedido_loja.% Nível de Serviço",
+              "nativeQueryRef": "pedido_loja_% Nível de Serviço"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pedido_loja"
+                  }
+                },
+                "Property": "Unidades Não Atendidas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Produtos com falta'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

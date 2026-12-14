@@ -1,0 +1,184 @@
+table pedido_compra
+	lineageTag: 5a0ac287-2abb-49d8-b647-a3d41069da39
+
+	measure 'Pedidos Recebidos' = CALCULATE ( COUNTROWS ( pedido_compra ), NOT ISBLANK ( pedido_compra[data_recebimento] ) )
+		formatString: #,0
+		displayFolder: Fornecedores
+		lineageTag: be7607c4-2641-4190-b7e7-7b00113c47e7
+
+	measure '% No Prazo' = DIVIDE ( SUM ( pedido_compra[No prazo] ), [Pedidos Recebidos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Fornecedores
+		lineageTag: c0a75ac5-cd44-4231-802e-75ea1c5e2c0c
+
+	measure '% Completo' = DIVIDE ( SUM ( pedido_compra[Completo] ), [Pedidos Recebidos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Fornecedores
+		lineageTag: f084bb62-93e8-4434-8a7b-492d42d76061
+
+	measure '% OTIF' =
+			-- no prazo E completo
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( pedido_compra ), pedido_compra[No prazo] = 1, pedido_compra[Completo] = 1 ),
+			    [Pedidos Recebidos]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Fornecedores
+		lineageTag: c0855da5-a1cd-479e-8007-7b028fb83558
+
+	measure 'Lead Time Médio (dias)' =
+			AVERAGEX (
+			    FILTER ( pedido_compra, NOT ISBLANK ( pedido_compra[data_recebimento] ) ),
+			    DATEDIFF ( pedido_compra[data_pedido], pedido_compra[data_recebimento], DAY )
+			)
+		formatString: 0.0
+		displayFolder: Fornecedores
+		lineageTag: e0146f25-1a7d-4809-bcf2-d0a6c4f17112
+
+	measure 'Atraso Médio (dias)' = AVERAGE ( pedido_compra[Dias de atraso] )
+		formatString: 0.0
+		displayFolder: Fornecedores
+		lineageTag: 667e0308-da40-480e-9b4c-f49cbeee0603
+
+	column id_pedido
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 817d485f-909c-4911-bc3c-c51fbbdfe32e
+		summarizeBy: sum
+		sourceColumn: id_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero
+		dataType: string
+		lineageTag: 74c2880a-d2f6-491e-8a48-ffc460cfd027
+		summarizeBy: none
+		sourceColumn: numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d2db4fd-e6a5-431a-b03b-1f64177a3c45
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c50cfffd-c82c-4e78-834a-ba9e08c780c8
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_prevista
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e4222ba2-e8e7-49b4-ac5e-cda956c0e05a
+		summarizeBy: none
+		sourceColumn: data_prevista
+
+		variation Variação
+			isDefault
+			relationship: 7ddf819b-4592-4957-80ce-887f74c3eabc
+			defaultHierarchy: LocalDateTable_85b98783-64e6-4984-b33a-00554cdf29f2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_recebimento
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 85ffd23d-1959-4775-99bd-ab422f9ec326
+		summarizeBy: none
+		sourceColumn: data_recebimento
+
+		variation Variação
+			isDefault
+			relationship: e0f88439-7d27-4016-91ec-837147d91581
+			defaultHierarchy: LocalDateTable_c95aa8d6-0c4a-4fc8-a105-352ed827f57b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column qtd_pedida
+		dataType: int64
+		formatString: 0
+		lineageTag: 43e76b8e-04d7-4446-8ce4-89ebe6d45117
+		summarizeBy: sum
+		sourceColumn: qtd_pedida
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_recebida
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e4ef1ca-c7c1-444a-bd8d-d303a0411ac5
+		summarizeBy: sum
+		sourceColumn: qtd_recebida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situação
+		dataType: string
+		lineageTag: 19846c16-bf93-413c-bb68-fd96b76e3333
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'No prazo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a00b266-1341-4f8a-ba6a-70371dbbd7a3
+		summarizeBy: sum
+		sourceColumn: No prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Completo
+		dataType: int64
+		formatString: 0
+		lineageTag: 68db3478-6f6e-42d8-aad8-a286e1d4e0c8
+		summarizeBy: sum
+		sourceColumn: Completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias de atraso'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a35ede0-8da3-4b9b-8206-c7b459596dbc
+		summarizeBy: sum
+		sourceColumn: Dias de atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pedido_compra = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pedido_compra.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Vazios = Table.ReplaceValue(SemBOM, "", null, Replacer.ReplaceValue, {"data_recebimento", "qtd_recebida"}),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"id_pedido", Int64.Type}, {"numero", type text}, {"id_produto", Int64.Type}, {"data_pedido", type date}, {"data_prevista", type date}, {"data_recebimento", type date}, {"qtd_pedida", Int64.Type}, {"qtd_recebida", Int64.Type}}, "pt-BR"),
+				    Situacao = Table.AddColumn(Tipos, "Situação", each if [data_recebimento] = null then "Em aberto" else "Recebido", type text),
+				    NoPrazo = Table.AddColumn(Situacao, "No prazo", each if [data_recebimento] = null then null else if [data_recebimento] <= [data_prevista] then 1 else 0, Int64.Type),
+				    Completo = Table.AddColumn(NoPrazo, "Completo", each if [qtd_recebida] = null then null else if [qtd_recebida] >= [qtd_pedida] then 1 else 0, Int64.Type),
+				    Atraso = Table.AddColumn(Completo, "Dias de atraso", each if [data_recebimento] = null then null else List.Max({0, Duration.Days([data_recebimento] - [data_prevista])}), Int64.Type)
+				in
+				    Atraso
+
+	annotation PBI_ResultType = Table
+

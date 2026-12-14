@@ -1,0 +1,27 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fornecedor","produto","loja","pedido_compra","pedido_loja","estoque_diario","PastaDados"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fornecedor
+ref table produto
+ref table loja
+ref table pedido_compra
+ref table pedido_loja
+ref table estoque_diario
+ref table Calendario
+ref table DateTableTemplate_1de64a59-ba1d-429e-8fe4-a74126434965
+ref table LocalDateTable_85b98783-64e6-4984-b33a-00554cdf29f2
+ref table LocalDateTable_c95aa8d6-0c4a-4fc8-a105-352ed827f57b
+
+ref cultureInfo pt-BR
+

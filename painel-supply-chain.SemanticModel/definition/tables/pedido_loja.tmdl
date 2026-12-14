@@ -1,0 +1,95 @@
+table pedido_loja
+	lineageTag: 652fd337-00cb-4cb9-89e4-1d0e57da5341
+
+	measure 'Qtd Solicitada' = SUM ( pedido_loja[qtd_solicitada] )
+		formatString: #,0
+		displayFolder: Lojas
+		lineageTag: b07ee860-613a-4871-a0a7-d22b2ebad1d7
+
+	measure 'Qtd Atendida' = SUM ( pedido_loja[qtd_atendida] )
+		formatString: #,0
+		displayFolder: Lojas
+		lineageTag: 75ca21a1-93e8-4fbf-8d62-ed37f6e06ccf
+
+	measure 'Unidades Não Atendidas' = [Qtd Solicitada] - [Qtd Atendida]
+		formatString: #,0
+		displayFolder: Lojas
+		lineageTag: 0bf32fb4-4f84-452e-b8e2-749266ea3373
+
+	measure '% Nível de Serviço' = DIVIDE ( [Qtd Atendida], [Qtd Solicitada] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Lojas
+		lineageTag: cb06d88f-ea04-4504-980e-2901ffa125dd
+
+	column id_pedido_loja
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1fd6310-39f9-49ba-a6d6-59b02dd6b2c5
+		summarizeBy: none
+		sourceColumn: id_pedido_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: bf319d9f-586d-453b-9374-ca2b6019fc10
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_loja
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f51d5405-72e0-4f9d-b775-60923ded133e
+		summarizeBy: none
+		sourceColumn: id_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b3dfaad-cc11-4977-9529-77370e7030f9
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_solicitada
+		dataType: int64
+		formatString: 0
+		lineageTag: 779bbf6b-d76b-4b1b-92a9-8071cd83602e
+		summarizeBy: none
+		sourceColumn: qtd_solicitada
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_atendida
+		dataType: int64
+		formatString: 0
+		lineageTag: ab8e7d8d-edc2-41e6-a034-c955a75597ab
+		summarizeBy: none
+		sourceColumn: qtd_atendida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pedido_loja = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pedido_loja.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_pedido_loja", Int64.Type}, {"data_pedido", type date}, {"id_loja", Int64.Type}, {"id_produto", Int64.Type}, {"qtd_solicitada", Int64.Type}, {"qtd_atendida", Int64.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

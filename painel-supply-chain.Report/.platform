@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "painel-supply-chain"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dc3ea87d-9344-48eb-bd39-5598d18d918a"
+  }
+}

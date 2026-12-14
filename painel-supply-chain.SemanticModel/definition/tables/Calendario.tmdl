@@ -1,0 +1,68 @@
+table Calendario
+	lineageTag: 5edcdb85-0c4c-47f6-aca5-08982bc0c3d2
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: bcf2ef15-46a9-466f-9e89-3e920810335d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 54ce85d8-1702-40f0-8fec-390fea7c74b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e20a256-12b5-45f5-b215-d72c9876add2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do mês'
+		dataType: string
+		lineageTag: a281c085-dd3c-450f-8951-5f84164b3043
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome do mês]
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano-Mês
+		dataType: string
+		lineageTag: 9ba545f2-7ba2-4d29-ae13-1071d887a1d2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano-Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2026, 1, 1 ), DATE ( 2026, 11, 30 ) ),
+				    "Ano", YEAR ( [Date] ),
+				    "Mes", MONTH ( [Date] ),
+				    "Nome do mês", FORMAT ( [Date], "mmm" ),
+				    "Ano-Mês", FORMAT ( [Date], "yyyy-mm" )
+				)
+
+	annotation PBI_Id = d8b2a1baa2124776b5c8370efb0af533
+

@@ -1,0 +1,56 @@
+table estoque_diario
+	lineageTag: 2aaa19fe-59ee-406c-84bb-e02177c99b25
+
+	measure 'Valor do Estoque' =
+			-- estoque é foto: pega só o último dia do período filtrado
+			CALCULATE (
+			    SUMX ( estoque_diario, estoque_diario[saldo_final] * RELATED ( produto[custo_unitario] ) ),
+			    LASTDATE ( Calendario[Date] )
+			)
+		formatString: R$ #,0
+		displayFolder: Estoque
+		lineageTag: 48ec1883-1f5f-4229-b4d2-0c56f685fcf4
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6aa35679-1dac-4a55-a513-1ca8d8d6246c
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc18a07c-4865-4b96-bf64-041f414b5842
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column saldo_final
+		dataType: int64
+		formatString: 0
+		lineageTag: 92912bc2-5d05-4bde-bf3e-6f5ddcef5fe3
+		summarizeBy: none
+		sourceColumn: saldo_final
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estoque_diario = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "estoque_diario.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Tipos = Table.TransformColumnTypes(SemBOM, {{"data", type date}, {"id_produto", Int64.Type}, {"saldo_final", Int64.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

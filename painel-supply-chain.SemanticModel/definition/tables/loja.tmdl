@@ -1,0 +1,42 @@
+table loja
+	lineageTag: 54b0ec8b-84f7-4f04-b044-4e35ab6da535
+
+	column id_loja
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec81dfb-7d2c-42cf-82ce-60e57cf3da08
+		summarizeBy: none
+		sourceColumn: id_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 97d8d671-37ca-4421-9296-4a751c21760b
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: fc1443ab-d7a9-43a9-9e8f-5557d11bea04
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition loja = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "loja.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_loja", Int64.Type}, {"nome", type text}, {"cidade", type text}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

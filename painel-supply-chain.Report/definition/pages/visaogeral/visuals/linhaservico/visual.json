@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "linhaservico",
+  "position": {
+    "x": 20,
+    "y": 235,
+    "z": 0,
+    "height": 465,
+    "width": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Nome do mês"
+                }
+              },
+              "queryRef": "Calendario.Nome do mês",
+              "nativeQueryRef": "Calendario_Nome do mês",
+              "active": true,
+              "displayName": "Mês"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_loja"
+                    }
+                  },
+                  "Property": "% Nível de Serviço"
+                }
+              },
+              "queryRef": "pedido_loja.% Nível de Serviço",
+              "nativeQueryRef": "pedido_loja_% Nível de Serviço"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nível de serviço às lojas por mês'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

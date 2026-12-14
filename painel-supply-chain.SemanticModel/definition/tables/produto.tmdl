@@ -1,0 +1,69 @@
+table produto
+	lineageTag: 2c3e9084-be66-4c48-b81d-9721786efa66
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7c0b7d8-adc8-419b-a722-4f39012c39b9
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: d0174192-d581-496c-b4a1-918b87fe49ec
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 6dc76c01-80f1-4a0c-bc37-8bae0203e483
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: b482082e-516e-4599-b0a3-cdd970ee2415
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_fornecedor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a95f141c-77ae-4caf-9acc-a44f493f004f
+		summarizeBy: none
+		sourceColumn: id_fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: decimal
+		formatString: R$ #,0.00
+		lineageTag: 4eb9d0e6-e6e3-422d-9267-f4449425b3bc
+		summarizeBy: none
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition produto = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "produto.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
+				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_produto", Int64.Type}, {"sku", type text}, {"nome", type text}, {"categoria", type text}, {"id_fornecedor", Int64.Type}, {"custo_unitario", Currency.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

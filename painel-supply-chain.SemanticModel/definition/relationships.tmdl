@@ -1,0 +1,42 @@
+relationship 2730cb73-f848-4efa-844a-0d7a37f4073b
+	fromColumn: produto.id_fornecedor
+	toColumn: fornecedor.id_fornecedor
+
+relationship e2078204-755d-481c-b39d-1bc2aa4a1121
+	fromColumn: pedido_compra.id_produto
+	toColumn: produto.id_produto
+
+relationship 187f231b-9995-4ffd-ae73-ec959570dcfa
+	fromColumn: pedido_loja.id_produto
+	toColumn: produto.id_produto
+
+relationship 9d57d58f-60a2-4ca3-a3aa-8cff28fbd2d3
+	fromColumn: pedido_loja.id_loja
+	toColumn: loja.id_loja
+
+relationship 636a3934-46a1-4f16-ad9b-5ceee3d8642b
+	fromColumn: estoque_diario.id_produto
+	toColumn: produto.id_produto
+
+relationship 23f8192c-a2ab-4409-83dc-83295ecab4c3
+	fromColumn: pedido_compra.data_pedido
+	toColumn: Calendario.Date
+
+relationship c701027c-24be-49a4-a987-80c235df3d42
+	fromColumn: pedido_loja.data_pedido
+	toColumn: Calendario.Date
+
+relationship cff0999d-4a53-468d-8efd-ecca7d8a7801
+	fromColumn: estoque_diario.data
+	toColumn: Calendario.Date
+
+relationship 7ddf819b-4592-4957-80ce-887f74c3eabc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pedido_compra.data_prevista
+	toColumn: LocalDateTable_85b98783-64e6-4984-b33a-00554cdf29f2.Date
+
+relationship e0f88439-7d27-4016-91ec-837147d91581
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pedido_compra.data_recebimento
+	toColumn: LocalDateTable_c95aa8d6-0c4a-4fc8-a105-352ed827f57b.Date
+

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tabelaforn",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 0,
+    "height": 300,
+    "width": 1240,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fornecedor"
+                    }
+                  },
+                  "Property": "nome"
+                }
+              },
+              "queryRef": "fornecedor.nome",
+              "nativeQueryRef": "fornecedor_nome",
+              "displayName": "Fornecedor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fornecedor"
+                    }
+                  },
+                  "Property": "prazo_combinado"
+                }
+              },
+              "queryRef": "fornecedor.prazo_combinado",
+              "nativeQueryRef": "fornecedor_prazo_combinado",
+              "displayName": "Prazo combinado (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "Lead Time Médio (dias)"
+                }
+              },
+              "queryRef": "pedido_compra.Lead Time Médio (dias)",
+              "nativeQueryRef": "pedido_compra_Lead Time Médio (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "Atraso Médio (dias)"
+                }
+              },
+              "queryRef": "pedido_compra.Atraso Médio (dias)",
+              "nativeQueryRef": "pedido_compra_Atraso Médio (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "% No Prazo"
+                }
+              },
+              "queryRef": "pedido_compra.% No Prazo",
+              "nativeQueryRef": "pedido_compra_% No Prazo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "% Completo"
+                }
+              },
+              "queryRef": "pedido_compra.% Completo",
+              "nativeQueryRef": "pedido_compra_% Completo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "% OTIF"
+                }
+              },
+              "queryRef": "pedido_compra.% OTIF",
+              "nativeQueryRef": "pedido_compra_% OTIF"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "pedido_compra"
+                  }
+                },
+                "Property": "% OTIF"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Desempenho por fornecedor'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

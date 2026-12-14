@@ -1,0 +1,5 @@
+expression PastaDados = "C:\portfolio\painel-supply-chain\dados\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f67042fd-57a2-4c76-97ba-92ef089ce65f
+
+	annotation PBI_ResultType = Text
+
