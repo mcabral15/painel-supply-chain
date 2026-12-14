@@ -6,7 +6,7 @@
     "y": 80,
     "z": 0,
     "height": 300,
-    "width": 1240,
+    "width": 1000,
     "tabOrder": 0
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "fornecedor.prazo_combinado",
               "nativeQueryRef": "fornecedor_prazo_combinado",
-              "displayName": "Prazo combinado (dias)"
+              "displayName": "Prazo (dias)"
             },
             {
               "field": {
@@ -57,7 +57,8 @@
                 }
               },
               "queryRef": "pedido_compra.Lead Time Médio (dias)",
-              "nativeQueryRef": "pedido_compra_Lead Time Médio (dias)"
+              "nativeQueryRef": "pedido_compra_Lead Time Médio (dias)",
+              "displayName": "Lead time (dias)"
             },
             {
               "field": {
@@ -71,7 +72,8 @@
                 }
               },
               "queryRef": "pedido_compra.Atraso Médio (dias)",
-              "nativeQueryRef": "pedido_compra_Atraso Médio (dias)"
+              "nativeQueryRef": "pedido_compra_Atraso Médio (dias)",
+              "displayName": "Atraso (dias)"
             },
             {
               "field": {
@@ -85,7 +87,8 @@
                 }
               },
               "queryRef": "pedido_compra.% No Prazo",
-              "nativeQueryRef": "pedido_compra_% No Prazo"
+              "nativeQueryRef": "pedido_compra_% No Prazo",
+              "displayName": "No prazo"
             },
             {
               "field": {
@@ -99,7 +102,8 @@
                 }
               },
               "queryRef": "pedido_compra.% Completo",
-              "nativeQueryRef": "pedido_compra_% Completo"
+              "nativeQueryRef": "pedido_compra_% Completo",
+              "displayName": "Completo"
             },
             {
               "field": {
@@ -113,7 +117,38 @@
                 }
               },
               "queryRef": "pedido_compra.% OTIF",
-              "nativeQueryRef": "pedido_compra_% OTIF"
+              "nativeQueryRef": "pedido_compra_% OTIF",
+              "displayName": "OTIF"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "Meta OTIF"
+                }
+              },
+              "queryRef": "pedido_compra.Meta OTIF",
+              "nativeQueryRef": "pedido_compra_Meta OTIF",
+              "displayName": "Meta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "Diferença para a Meta (p.p.)"
+                }
+              },
+              "queryRef": "pedido_compra.Diferença para a Meta (p.p.)",
+              "nativeQueryRef": "pedido_compra_Diferença para a Meta (p.p.)",
+              "displayName": "Diferença"
             }
           ]
         }
@@ -128,7 +163,7 @@
                     "Entity": "pedido_compra"
                   }
                 },
-                "Property": "% OTIF"
+                "Property": "Diferença para a Meta (p.p.)"
               }
             },
             "direction": "Ascending"
@@ -152,7 +187,7 @@
                               "Entity": "pedido_compra"
                             }
                           },
-                          "Property": "% OTIF"
+                          "Property": "Diferença para a Meta (p.p.)"
                         }
                       },
                       "FillRule": {
@@ -194,7 +229,7 @@
                 }
               }
             ],
-            "metadata": "pedido_compra.% OTIF"
+            "metadata": "pedido_compra.Diferença para a Meta (p.p.)"
           }
         }
       ]
@@ -213,7 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Desempenho por fornecedor'"
+                  "Value": "'Desempenho por fornecedor e meta de OTIF (pior primeiro)'"
                 }
               }
             }

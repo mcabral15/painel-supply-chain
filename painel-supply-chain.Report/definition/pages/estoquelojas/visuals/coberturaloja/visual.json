@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "coberturaloja",
+  "position": {
+    "x": 800,
+    "y": 400,
+    "z": 0,
+    "height": 300,
+    "width": 460,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "loja"
+                    }
+                  },
+                  "Property": "nome"
+                }
+              },
+              "queryRef": "loja.nome",
+              "nativeQueryRef": "loja_nome",
+              "displayName": "Loja"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "estoque_loja"
+                    }
+                  },
+                  "Property": "Saldo na Loja"
+                }
+              },
+              "queryRef": "estoque_loja.Saldo na Loja",
+              "nativeQueryRef": "estoque_loja_Saldo na Loja",
+              "displayName": "Saldo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "estoque_loja"
+                    }
+                  },
+                  "Property": "Cobertura Loja (dias)"
+                }
+              },
+              "queryRef": "estoque_loja.Cobertura Loja (dias)",
+              "nativeQueryRef": "estoque_loja_Cobertura Loja (dias)",
+              "displayName": "Cobertura (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "estoque_loja"
+                    }
+                  },
+                  "Property": "Produtos Zerados na Loja"
+                }
+              },
+              "queryRef": "estoque_loja.Produtos Zerados na Loja",
+              "nativeQueryRef": "estoque_loja_Produtos Zerados na Loja",
+              "displayName": "Zerados"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "estoque_loja"
+                  }
+                },
+                "Property": "Cobertura Loja (dias)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cobertura de cada loja no último dia'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

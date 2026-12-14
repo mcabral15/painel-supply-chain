@@ -1,0 +1,87 @@
+table estoque_loja
+	lineageTag: 5ac270c3-0395-499f-bea4-6b6d3c7c2756
+
+	measure 'Saldo na Loja' =
+			-- saldo do último dia do período filtrado
+			CALCULATE ( SUM ( estoque_loja[saldo_final] ), LASTDATE ( Calendario[Date] ) )
+		formatString: #,0
+		displayFolder: Lojas
+		lineageTag: cce5fecd-1c51-4e83-995c-49781d6a4077
+
+	measure 'Cobertura Loja (dias)' =
+			-- mesma conta da cobertura do CD, com o saldo da loja e o que aquela loja pediu nas 8 semanas anteriores
+			VAR UltimaData = MAX ( Calendario[Date] )
+			VAR Saldo =
+			    CALCULATE ( SUM ( estoque_loja[saldo_final] ), Calendario[Date] = UltimaData )
+			VAR MediaDiaria =
+			    CALCULATE (
+			        SUM ( pedido_loja[qtd_solicitada] ),
+			        DATESINPERIOD ( Calendario[Date], UltimaData, -56, DAY )
+			    ) / 56
+			RETURN
+			    DIVIDE ( Saldo, MediaDiaria )
+		formatString: 0.0
+		displayFolder: Lojas
+		lineageTag: 4fd086aa-7fe3-4059-8e27-09510c8dda81
+
+	measure 'Produtos Zerados na Loja' =
+			VAR UltimaData = MAX ( Calendario[Date] )
+			RETURN
+			    COUNTROWS (
+			        FILTER ( estoque_loja, estoque_loja[data] = UltimaData && estoque_loja[saldo_final] = 0 )
+			    ) + 0
+		formatString: 0
+		displayFolder: Lojas
+		lineageTag: 130fafd7-0d02-4e03-ba40-601a695bd42a
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1fd86a1c-d021-41e2-a233-e6ccc9541c2e
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_loja
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d2c1bb9-6511-4884-949f-4a2c154614d0
+		summarizeBy: none
+		sourceColumn: id_loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 19ccf741-65f9-436f-934e-9b96deab3406
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column saldo_final
+		dataType: int64
+		formatString: 0
+		lineageTag: ddd81b1a-0182-4a30-9f93-954522123e9b
+		summarizeBy: none
+		sourceColumn: saldo_final
+
+		annotation SummarizationSetBy = Automatic
+
+	partition estoque_loja = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarTabela("estoque_loja"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"data", type date}, {"id_loja", Int64.Type}, {"id_produto", Int64.Type}, {"saldo_final", Int64.Type}}, "pt-BR")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -36,12 +36,21 @@ table fornecedor
 
 		annotation SummarizationSetBy = Automatic
 
+	column meta_otif
+		dataType: double
+		formatString: 0%
+		lineageTag: a1dca215-c454-4aad-a44f-5cdf49810bd3
+		summarizeBy: none
+		sourceColumn: meta_otif
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fornecedor = m
 		mode: import
 		source =
 				let
 				    Fonte = CarregarTabela("fornecedor"),
-				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_fornecedor", Int64.Type}, {"nome", type text}, {"cidade", type text}, {"prazo_combinado", Int64.Type}}, "pt-BR")
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_fornecedor", Int64.Type}, {"nome", type text}, {"cidade", type text}, {"prazo_combinado", Int64.Type}, {"meta_otif", type number}}, "pt-BR")
 				in
 				    Tipos
 

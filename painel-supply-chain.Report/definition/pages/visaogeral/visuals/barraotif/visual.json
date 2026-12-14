@@ -48,6 +48,20 @@
               },
               "queryRef": "pedido_compra.% OTIF",
               "nativeQueryRef": "pedido_compra_% OTIF"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pedido_compra"
+                    }
+                  },
+                  "Property": "Meta OTIF"
+                }
+              },
+              "queryRef": "pedido_compra.Meta OTIF",
+              "nativeQueryRef": "pedido_compra_Meta OTIF"
             }
           ]
         }
@@ -99,7 +113,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OTIF por fornecedor (passe o mouse para ver o detalhe)'"
+                  "Value": "'OTIF e meta por fornecedor (passe o mouse para ver o detalhe)'"
                 }
               }
             }

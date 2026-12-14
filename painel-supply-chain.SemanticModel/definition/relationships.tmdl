@@ -40,3 +40,15 @@ relationship 5a49e96c-359f-466d-92b2-ffd55c004bf1
 	fromColumn: pedido_compra.data_recebimento
 	toColumn: LocalDateTable_71a5158f-1e57-4103-80f1-8464cf2d81e9.Date
 
+relationship 1b2a142e-6a6e-42d8-8a6e-3739fc068065
+	fromColumn: estoque_loja.id_loja
+	toColumn: loja.id_loja
+
+relationship 9fe0becb-ab1b-4e1a-91bd-4e1633031319
+	fromColumn: estoque_loja.id_produto
+	toColumn: produto.id_produto
+
+relationship e61e3c22-6639-4aba-ae14-48cabb3fdb5f
+	fromColumn: estoque_loja.data
+	toColumn: Calendario.Date
+

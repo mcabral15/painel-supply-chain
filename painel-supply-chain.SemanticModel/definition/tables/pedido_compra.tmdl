@@ -40,6 +40,37 @@ table pedido_compra
 		displayFolder: Fornecedores
 		lineageTag: 8fa50973-5943-46ec-977c-5d794ce5c2be
 
+	measure 'Meta OTIF' =
+			-- meta de cada fornecedor; no total, a média das metas pesada pelos pedidos recebidos
+			DIVIDE (
+			    SUMX (
+			        VALUES ( fornecedor[id_fornecedor] ),
+			        CALCULATE ( MAX ( fornecedor[meta_otif] ) ) * [Pedidos Recebidos]
+			    ),
+			    [Pedidos Recebidos]
+			)
+		formatString: 0%
+		displayFolder: Fornecedores
+		lineageTag: 365a9cd4-9a91-4859-a2fd-9420f31bb94e
+
+	measure 'Diferença para a Meta (p.p.)' =
+			-- em pontos percentuais: negativo = abaixo da meta
+			IF ( [Pedidos Recebidos] > 0, ( [% OTIF] - [Meta OTIF] ) * 100 )
+		formatString: +0.0 "p.p.";-0.0 "p.p.";0.0 "p.p."
+		displayFolder: Fornecedores
+		lineageTag: 444282d3-7f33-4f72-9bc8-b4148a3872b4
+
+	measure 'Fornecedores Abaixo da Meta' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( fornecedor[id_fornecedor] ),
+			        [Pedidos Recebidos] > 0 && [% OTIF] < [Meta OTIF]
+			    )
+			) + 0
+		formatString: 0
+		displayFolder: Fornecedores
+		lineageTag: 0db2e903-de67-48cb-b989-c42f2e9bd5cb
+
 	column id_pedido
 		dataType: int64
 		isHidden
