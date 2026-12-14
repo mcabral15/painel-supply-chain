@@ -108,6 +108,15 @@ Salvei o painel no formato de projeto do Power BI (`.pbip`) em vez de `.pbix`. A
 
 Os dados vêm dos CSVs por padrão. Deixei também um parâmetro `Origem` (CSV ou MySQL) e um `ServidorMySQL`: com `Origem = MySQL` as mesmas consultas leem as tabelas do banco `supply_cafe`. Para isso o Power BI precisa do MySQL Connector/NET instalado, senão ele mostra um erro dizendo que não achou o provedor `MySql.Data`.
 
+Para usar o MySQL:
+
+1. Crie o banco com os dois primeiros scripts da pasta `sql` (veja abaixo).
+2. Instale o MySQL Connector/NET.
+3. Em Transformar dados > Editar parâmetros, mude `Origem` para `MySQL` e, se precisar, o `ServidorMySQL`.
+4. Clique em Atualizar e entre com o usuário do banco na aba "Banco de dados".
+
+Testei os dois caminhos e o painel mostra os mesmos números lendo dos CSVs ou do MySQL.
+
 **MySQL (opcional, para conferir os números)**
 
 ```sql
@@ -160,9 +169,9 @@ O que os dados mostram: o Café Vale Verde tem o pior OTIF, atrasa em média 2,2
 - Conferir os números do painel com SQL antes de confiar neles.
 - Usar `DATESINPERIOD` para olhar uma janela de dias para trás a partir da última data do filtro, que foi o que precisei para a cobertura.
 - Criar uma página do tipo dica de ferramenta e ligar ela a um visual.
+- Fazer o mesmo modelo ler de dois lugares (CSV ou MySQL) com um parâmetro e uma função no Power Query.
 
 ## Próximos passos
 
-- Testar a origem MySQL de ponta a ponta depois de instalar o Connector/NET.
 - Criar uma meta de OTIF por fornecedor e mostrar quem ficou abaixo dela.
 - Separar a cobertura por loja, e não só pelo CD.
