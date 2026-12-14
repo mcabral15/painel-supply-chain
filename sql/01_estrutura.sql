@@ -16,6 +16,7 @@ CREATE TABLE fornecedor (
     nome              VARCHAR(60)  NOT NULL,
     cidade            VARCHAR(40)  NOT NULL,
     prazo_combinado   INT          NOT NULL,  -- dias entre o pedido e a entrega, pelo contrato
+    meta_otif         DECIMAL(3,2) NOT NULL,  -- OTIF mínimo combinado com o fornecedor (0,90 = 90%)
     PRIMARY KEY (id_fornecedor)
 );
 
@@ -76,5 +77,18 @@ CREATE TABLE estoque_diario (
     saldo_final  INT   NOT NULL,
     PRIMARY KEY (data, id_produto),
     CONSTRAINT fk_estoque_produto FOREIGN KEY (id_produto) REFERENCES produto (id_produto),
+    CHECK (saldo_final >= 0)
+);
+
+-- Saldo de cada loja no fim de cada dia, por produto. Com ele dá para ver a cobertura
+-- de cada loja, e não só a do CD.
+CREATE TABLE estoque_loja (
+    data         DATE  NOT NULL,
+    id_loja      INT   NOT NULL,
+    id_produto   INT   NOT NULL,
+    saldo_final  INT   NOT NULL,
+    PRIMARY KEY (data, id_loja, id_produto),
+    CONSTRAINT fk_estloja_loja    FOREIGN KEY (id_loja)    REFERENCES loja (id_loja),
+    CONSTRAINT fk_estloja_produto FOREIGN KEY (id_produto) REFERENCES produto (id_produto),
     CHECK (saldo_final >= 0)
 );

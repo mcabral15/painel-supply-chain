@@ -78,3 +78,36 @@
 | 2026-10-31 |      32185.20 |
 | 2026-11-30 |      17213.50 |
 +------------+---------------+
++-------------------------+----------+------+--------------+----------------+
+| fornecedor              | pct_otif | meta | diferenca_pp | situacao       |
++-------------------------+----------+------+--------------+----------------+
+| Café Vale Verde         |     40.4 |   70 |        -29.6 | Abaixo da meta |
+| Embalagens Nova Era     |     56.3 |   70 |        -13.8 | Abaixo da meta |
+| Louças Bela Mesa        |     53.8 |   60 |         -6.2 | Abaixo da meta |
+| Doces da Vila           |     65.8 |   65 |          0.8 | Dentro da meta |
+| Torrefação Serra Alta   |     77.3 |   75 |          2.3 | Dentro da meta |
++-------------------------+----------+------+--------------+----------------+
++--------------------+-------------+--------------+----------------+------------------+
+| loja               | saldo_30_11 | media_diaria | cobertura_dias | produtos_zerados |
++--------------------+-------------+--------------+----------------+------------------+
+| Lumen Paulista     |         472 |         48.3 |            9.8 |                0 |
+| Lumen São Caetano  |         230 |         22.4 |           10.3 |                0 |
+| Lumen Moema        |         432 |         37.4 |           11.6 |                0 |
+| Lumen Santo André  |         372 |         29.3 |           12.7 |                1 |
++--------------------+-------------+--------------+----------------+------------------+
++--------------------+---------+----------------------------------+-------------+----------------+
+| loja               | sku     | produto                          | saldo_final | cobertura_dias |
++--------------------+---------+----------------------------------+-------------+----------------+
+| Lumen Moema        | ACE-001 | Xícara de Espresso 80ml          |           1 |            3.7 |
+| Lumen Moema        | GRA-002 | Café em Grãos Especial 500g      |           4 |            4.1 |
+| Lumen Moema        | GRA-003 | Café Moído Suave 500g            |           8 |            4.5 |
+| Lumen Paulista     | ACE-002 | Xícara de Cappuccino 200ml       |           2 |            5.3 |
+| Lumen Paulista     | EMB-004 | Mexedor de Madeira (cx 500)      |           3 |            5.4 |
+| Lumen Paulista     | ACE-001 | Xícara de Espresso 80ml          |           2 |            5.6 |
+| Lumen Santo André  | CAP-005 | Cápsula Descafeinado             |           0 |            0.0 |
+| Lumen Santo André  | CAP-006 | Cápsula Baunilha                 |           3 |            2.8 |
+| Lumen Santo André  | ACE-001 | Xícara de Espresso 80ml          |           1 |            5.1 |
+| Lumen São Caetano  | CAP-005 | Cápsula Descafeinado             |           2 |            3.1 |
+| Lumen São Caetano  | EMB-001 | Copo Descartável 200ml (pct 50)  |           8 |            4.0 |
+| Lumen São Caetano  | GRA-003 | Café Moído Suave 500g            |           5 |            5.1 |
++--------------------+---------+----------------------------------+-------------+----------------+

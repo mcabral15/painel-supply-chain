@@ -10,6 +10,8 @@ Saída:
 - sql/02_dados.sql  (INSERTs para o MySQL)
 - dados/*.csv       (as mesmas tabelas, para importar no Power BI)
 
+O estoque das lojas é simulado depois, com outra semente, para não mudar os dados do CD.
+
 Rodar na pasta do projeto:  python scripts/gerar_dados.py
 """
 
@@ -22,13 +24,14 @@ random.seed(2026)  # semente fixa: sempre gera os mesmos dados
 RAIZ = Path(__file__).resolve().parent.parent
 INICIO, FIM = date(2026, 1, 1), date(2026, 11, 30)
 
-# id, nome, cidade, prazo combinado (dias)
+# id, nome, cidade, prazo combinado (dias), meta de OTIF combinada
+# A meta é menor para quem tem prazo longo (louças) ou entrega produto perecível (doces).
 FORNECEDORES = [
-    (1, "Torrefação Serra Alta", "Poços de Caldas", 7),
-    (2, "Café Vale Verde", "Franca", 10),
-    (3, "Embalagens Nova Era", "Guarulhos", 5),
-    (4, "Louças Bela Mesa", "Porto Ferreira", 15),
-    (5, "Doces da Vila", "São Paulo", 4),
+    (1, "Torrefação Serra Alta", "Poços de Caldas", 7, 0.75),
+    (2, "Café Vale Verde", "Franca", 10, 0.70),
+    (3, "Embalagens Nova Era", "Guarulhos", 5, 0.70),
+    (4, "Louças Bela Mesa", "Porto Ferreira", 15, 0.60),
+    (5, "Doces da Vila", "São Paulo", 4, 0.65),
 ]
 
 # id, sku, nome, categoria, fornecedor, custo, demanda semanal média por loja
@@ -165,6 +168,40 @@ def simular():
     return compras, pedidos_loja, estoque
 
 
+def simular_lojas(pedidos_loja):
+    """Saldo de cada produto em cada loja no fim do dia.
+
+    A loja pede na segunda o que espera vender na semana. A venda real da semana
+    varia em torno do que foi pedido e só acontece se tem produto na prateleira.
+    Quando o CD manda menos do que a loja pediu, o saldo da loja cai e a cobertura
+    também. Usa outra semente para não alterar os dados do CD.
+    """
+    aleatorio = random.Random(77)
+    chegada = {(d, l, p): (sol, at) for d, l, p, sol, at in pedidos_loja}
+    # começa com uma semana de estoque, pela demanda média da loja
+    saldo = {(l[0], p[0]): round(p[6] * l[3]) for l in LOJAS for p in PRODUTOS}
+    venda_dia = {}
+    resto = {}  # fração de unidade que sobra de um dia para o outro (produto que vende pouco)
+    linhas = []
+    dia = INICIO
+    while dia <= FIM:
+        for loja in LOJAS:
+            for p in PRODUTOS:
+                chave = (loja[0], p[0])
+                if (dia, loja[0], p[0]) in chegada:
+                    solicitado, atendido = chegada[(dia, loja[0], p[0])]
+                    saldo[chave] += atendido
+                    venda_dia[chave] = solicitado / 7  # o que a loja espera vender por dia
+                media = venda_dia.get(chave, p[6] * loja[3] / 7)
+                procura = resto.get(chave, 0) + max(0, aleatorio.gauss(media, media * 0.4))
+                vendido = min(saldo[chave], int(procura))
+                resto[chave] = procura - int(procura)
+                saldo[chave] -= vendido
+                linhas.append((dia, loja[0], p[0], saldo[chave]))
+        dia += timedelta(days=1)
+    return linhas
+
+
 def sql_valor(v):
     if v is None:
         return "NULL"
@@ -199,9 +236,10 @@ def salvar_csv(nome, colunas, linhas):
 
 def main():
     compras, pedidos_loja, estoque = simular()
+    estoque_loja = simular_lojas(pedidos_loja)
 
     tabelas = [
-        ("fornecedor", ["id_fornecedor", "nome", "cidade", "prazo_combinado"], FORNECEDORES),
+        ("fornecedor", ["id_fornecedor", "nome", "cidade", "prazo_combinado", "meta_otif"], FORNECEDORES),
         ("produto", ["id_produto", "sku", "nome", "categoria", "id_fornecedor", "custo_unitario"],
          [p[:6] for p in PRODUTOS]),
         ("loja", ["id_loja", "nome", "cidade"], [l[:3] for l in LOJAS]),
@@ -213,6 +251,7 @@ def main():
         ("pedido_loja", ["id_pedido_loja", "data_pedido", "id_loja", "id_produto", "qtd_solicitada", "qtd_atendida"],
          [(i, *p) for i, p in enumerate(pedidos_loja, 1)]),
         ("estoque_diario", ["data", "id_produto", "saldo_final"], estoque),
+        ("estoque_loja", ["data", "id_loja", "id_produto", "saldo_final"], estoque_loja),
     ]
 
     texto = ["-- 02_dados.sql", "-- Dados fictícios criados pelo script scripts/gerar_dados.py (jan. a nov. de 2026).",
@@ -222,7 +261,8 @@ def main():
         salvar_csv(nome, colunas, linhas)
     (RAIZ / "sql" / "02_dados.sql").write_text("\n".join(texto), encoding="utf-8")
 
-    print(f"{len(compras)} pedidos de compra, {len(pedidos_loja)} pedidos de loja, {len(estoque)} saldos diários")
+    print(f"{len(compras)} pedidos de compra, {len(pedidos_loja)} pedidos de loja, {len(estoque)} saldos diários, "
+          f"{len(estoque_loja)} saldos das lojas")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-﻿id_fornecedor;nome;cidade;prazo_combinado
-1;Torrefação Serra Alta;Poços de Caldas;7
-2;Café Vale Verde;Franca;10
-3;Embalagens Nova Era;Guarulhos;5
-4;Louças Bela Mesa;Porto Ferreira;15
-5;Doces da Vila;São Paulo;4
+﻿id_fornecedor;nome;cidade;prazo_combinado;meta_otif
+1;Torrefação Serra Alta;Poços de Caldas;7;0,75
+2;Café Vale Verde;Franca;10;0,70
+3;Embalagens Nova Era;Guarulhos;5;0,70
+4;Louças Bela Mesa;Porto Ferreira;15;0,60
+5;Doces da Vila;São Paulo;4;0,65
