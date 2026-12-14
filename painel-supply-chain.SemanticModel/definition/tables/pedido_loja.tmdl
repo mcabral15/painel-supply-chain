@@ -1,31 +1,31 @@
 table pedido_loja
-	lineageTag: 652fd337-00cb-4cb9-89e4-1d0e57da5341
+	lineageTag: 00e13aa2-f26d-41cd-9867-ae54a48c0621
 
 	measure 'Qtd Solicitada' = SUM ( pedido_loja[qtd_solicitada] )
 		formatString: #,0
 		displayFolder: Lojas
-		lineageTag: b07ee860-613a-4871-a0a7-d22b2ebad1d7
+		lineageTag: 16f6388f-06bb-4633-93bf-b18ce1b52ad4
 
 	measure 'Qtd Atendida' = SUM ( pedido_loja[qtd_atendida] )
 		formatString: #,0
 		displayFolder: Lojas
-		lineageTag: 75ca21a1-93e8-4fbf-8d62-ed37f6e06ccf
+		lineageTag: 6910f3b1-9b6e-4d63-97e1-97c4b622e7ea
 
 	measure 'Unidades Não Atendidas' = [Qtd Solicitada] - [Qtd Atendida]
 		formatString: #,0
 		displayFolder: Lojas
-		lineageTag: 0bf32fb4-4f84-452e-b8e2-749266ea3373
+		lineageTag: 5638ea30-9843-471a-ba16-d7d04f992143
 
 	measure '% Nível de Serviço' = DIVIDE ( [Qtd Atendida], [Qtd Solicitada] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Lojas
-		lineageTag: cb06d88f-ea04-4504-980e-2901ffa125dd
+		lineageTag: 2eb14fa4-867a-4e8f-9844-9aa74fca7c4f
 
 	column id_pedido_loja
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: d1fd6310-39f9-49ba-a6d6-59b02dd6b2c5
+		lineageTag: 4a11dfd3-8c8d-4242-b802-aa2096333fb6
 		summarizeBy: none
 		sourceColumn: id_pedido_loja
 
@@ -34,7 +34,7 @@ table pedido_loja
 	column data_pedido
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: bf319d9f-586d-453b-9374-ca2b6019fc10
+		lineageTag: 1d957bda-dd35-453d-8b25-871c55a135c7
 		summarizeBy: none
 		sourceColumn: data_pedido
 
@@ -46,7 +46,7 @@ table pedido_loja
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: f51d5405-72e0-4f9d-b775-60923ded133e
+		lineageTag: 40819c0a-f95c-4f45-ae3b-52b1a6924ada
 		summarizeBy: none
 		sourceColumn: id_loja
 
@@ -56,7 +56,7 @@ table pedido_loja
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 3b3dfaad-cc11-4977-9529-77370e7030f9
+		lineageTag: ddd9c34f-08c8-422b-bfa1-38fb2ae8afcd
 		summarizeBy: none
 		sourceColumn: id_produto
 
@@ -65,7 +65,7 @@ table pedido_loja
 	column qtd_solicitada
 		dataType: int64
 		formatString: 0
-		lineageTag: 779bbf6b-d76b-4b1b-92a9-8071cd83602e
+		lineageTag: 807ef158-aa02-4482-b425-018d7ffc7174
 		summarizeBy: none
 		sourceColumn: qtd_solicitada
 
@@ -74,7 +74,7 @@ table pedido_loja
 	column qtd_atendida
 		dataType: int64
 		formatString: 0
-		lineageTag: ab8e7d8d-edc2-41e6-a034-c955a75597ab
+		lineageTag: 7a642937-52f3-4626-ac71-1a001679145f
 		summarizeBy: none
 		sourceColumn: qtd_atendida
 
@@ -84,10 +84,8 @@ table pedido_loja
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "pedido_loja.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_pedido_loja", Int64.Type}, {"data_pedido", type date}, {"id_loja", Int64.Type}, {"id_produto", Int64.Type}, {"qtd_solicitada", Int64.Type}, {"qtd_atendida", Int64.Type}}, "pt-BR")
+				    Fonte = CarregarTabela("pedido_loja"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_pedido_loja", Int64.Type}, {"data_pedido", type date}, {"id_loja", Int64.Type}, {"id_produto", Int64.Type}, {"qtd_solicitada", Int64.Type}, {"qtd_atendida", Int64.Type}}, "pt-BR")
 				in
 				    Tipos
 

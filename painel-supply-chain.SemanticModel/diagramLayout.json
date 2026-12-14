@@ -10,11 +10,11 @@
       "nodes": [
         {
           "location": {
-            "x": 547.02710391267067,
-            "y": 597.00453590956408
+            "x": 390.46102874392784,
+            "y": 627.364027039619
           },
           "nodeIndex": "Calendario",
-          "nodeLineageTag": "5edcdb85-0c4c-47f6-aca5-08982bc0c3d2",
+          "nodeLineageTag": "807eb721-0364-48e0-abe0-e42f789d1eeb",
           "size": {
             "height": 200,
             "width": 234
@@ -23,24 +23,24 @@
         },
         {
           "location": {
-            "x": 278.52495451350944,
-            "y": 851.92447023177658
+            "x": 680.288703582644,
+            "y": 375.75114912651912
           },
           "nodeIndex": "estoque_diario",
-          "nodeLineageTag": "2aaa19fe-59ee-406c-84bb-e02177c99b25",
+          "nodeLineageTag": "6cb7f6f6-aad1-4d42-a0ec-01fa21a4d456",
           "size": {
-            "height": 176,
+            "height": 200,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 50,
-            "y": 598.76091159876739
+            "x": 1184.5833924041558,
+            "y": -50
           },
           "nodeIndex": "fornecedor",
-          "nodeLineageTag": "46eb8823-c4b2-43e5-aa27-1ccea4e23989",
+          "nodeLineageTag": "e86f3cf4-4ecd-428a-a3c2-5202ae37fda8",
           "size": {
             "height": 176,
             "width": 234
@@ -49,11 +49,11 @@
         },
         {
           "location": {
-            "x": 834.27665269718318,
-            "y": 579.34274411909769
+            "x": 148.75219950602707,
+            "y": 422.79426138380825
           },
           "nodeIndex": "loja",
-          "nodeLineageTag": "54b0ec8b-84f7-4f04-b044-4e35ab6da535",
+          "nodeLineageTag": "f66fc041-ba02-4a1f-88a9-e8bee4bea159",
           "size": {
             "height": 152,
             "width": 234
@@ -62,11 +62,11 @@
         },
         {
           "location": {
-            "x": 549.405192234808,
-            "y": -50
+            "x": 1058.5898124508517,
+            "y": 458.42944951155772
           },
           "nodeIndex": "pedido_compra",
-          "nodeLineageTag": "5a0ac287-2abb-49d8-b647-a3d41069da39",
+          "nodeLineageTag": "ebec0e7e-4f44-4a5b-995b-768ecd3d8c2e",
           "size": {
             "height": 300,
             "width": 234
@@ -75,11 +75,11 @@
         },
         {
           "location": {
-            "x": 836.0770737001925,
-            "y": 226.78561828425347
+            "x": 50,
+            "y": 67.311821273161286
           },
           "nodeIndex": "pedido_loja",
-          "nodeLineageTag": "652fd337-00cb-4cb9-89e4-1d0e57da5341",
+          "nodeLineageTag": "00e13aa2-f26d-41cd-9867-ae54a48c0621",
           "size": {
             "height": 300,
             "width": 234
@@ -88,11 +88,11 @@
         },
         {
           "location": {
-            "x": 338.56141276954429,
-            "y": 320.60798558213708
+            "x": 969.11233360041047,
+            "y": 177.92549145537328
           },
           "nodeIndex": "produto",
-          "nodeLineageTag": "2c3e9084-be66-4c48-b81d-9721786efa66",
+          "nodeLineageTag": "d2fa10eb-c438-4da6-8212-310125d6ecea",
           "size": {
             "height": 224,
             "width": 234

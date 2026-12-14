@@ -1,5 +1,36 @@
 expression PastaDados = "C:\portfolio\painel-supply-chain\dados\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: f67042fd-57a2-4c76-97ba-92ef089ce65f
+	lineageTag: ea0a0cbb-0fa3-4cde-9693-11a128120ea3
 
 	annotation PBI_ResultType = Text
+
+expression Origem = "CSV" meta [IsParameterQuery=true, List={"CSV", "MySQL"}, DefaultValue="CSV", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e8f4f73f-9f4a-4bab-81bc-3a9709b28320
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_List = CSV,MySQL
+
+expression ServidorMySQL = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 34c040d5-3af2-421a-a54e-e892a1be8515
+
+	annotation PBI_ResultType = Text
+
+expression CarregarTabela =
+		// Lê uma tabela do CSV ou do banco supply_cafe no MySQL, conforme o parâmetro Origem.
+		(tabela as text) as table =>
+		let
+		    DoCsv = () =>
+		        let
+		            Arquivo = Csv.Document(File.Contents(PastaDados & tabela & ".csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		            Cabecalhos = Table.PromoteHeaders(Arquivo, [PromoteAllScalars=true]),
+		            SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", ""))
+		        in
+		            SemBOM,
+		    DoMySQL = () => MySQL.Database(ServidorMySQL, "supply_cafe"){[Schema="supply_cafe", Item=tabela]}[Data],
+		    Resultado = if Origem = "MySQL" then DoMySQL() else DoCsv()
+		in
+		    Resultado
+	lineageTag: bd0ac178-0892-461b-a3ba-181ad781c209
+
+	annotation PBI_ResultType = Function
 

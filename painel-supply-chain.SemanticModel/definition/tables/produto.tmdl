@@ -1,11 +1,11 @@
 table produto
-	lineageTag: 2c3e9084-be66-4c48-b81d-9721786efa66
+	lineageTag: d2fa10eb-c438-4da6-8212-310125d6ecea
 
 	column id_produto
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: f7c0b7d8-adc8-419b-a722-4f39012c39b9
+		lineageTag: b30d850b-8563-4a1d-b0df-3549619952d8
 		summarizeBy: none
 		sourceColumn: id_produto
 
@@ -13,7 +13,7 @@ table produto
 
 	column sku
 		dataType: string
-		lineageTag: d0174192-d581-496c-b4a1-918b87fe49ec
+		lineageTag: 6092c54d-39d4-4289-a2ca-4469d09cfc22
 		summarizeBy: none
 		sourceColumn: sku
 
@@ -21,7 +21,7 @@ table produto
 
 	column nome
 		dataType: string
-		lineageTag: 6dc76c01-80f1-4a0c-bc37-8bae0203e483
+		lineageTag: c227dc75-abcd-4b31-a191-c25f93668ff9
 		summarizeBy: none
 		sourceColumn: nome
 
@@ -29,7 +29,7 @@ table produto
 
 	column categoria
 		dataType: string
-		lineageTag: b482082e-516e-4599-b0a3-cdd970ee2415
+		lineageTag: eadf0274-8ed7-455e-80bd-012367bc4941
 		summarizeBy: none
 		sourceColumn: categoria
 
@@ -39,7 +39,7 @@ table produto
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: a95f141c-77ae-4caf-9acc-a44f493f004f
+		lineageTag: f6edc854-bf55-4d3d-8820-fef24be32c5c
 		summarizeBy: none
 		sourceColumn: id_fornecedor
 
@@ -48,7 +48,7 @@ table produto
 	column custo_unitario
 		dataType: decimal
 		formatString: R$ #,0.00
-		lineageTag: 4eb9d0e6-e6e3-422d-9267-f4449425b3bc
+		lineageTag: 4345e6d6-faf5-4e15-94c3-0540d5d439dd
 		summarizeBy: none
 		sourceColumn: custo_unitario
 
@@ -58,10 +58,8 @@ table produto
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "produto.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_produto", Int64.Type}, {"sku", type text}, {"nome", type text}, {"categoria", type text}, {"id_fornecedor", Int64.Type}, {"custo_unitario", Currency.Type}}, "pt-BR")
+				    Fonte = CarregarTabela("produto"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_produto", Int64.Type}, {"sku", type text}, {"nome", type text}, {"categoria", type text}, {"id_fornecedor", Int64.Type}, {"custo_unitario", Currency.Type}}, "pt-BR")
 				in
 				    Tipos
 

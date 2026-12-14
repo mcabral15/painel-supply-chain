@@ -1,11 +1,11 @@
 table loja
-	lineageTag: 54b0ec8b-84f7-4f04-b044-4e35ab6da535
+	lineageTag: f66fc041-ba02-4a1f-88a9-e8bee4bea159
 
 	column id_loja
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: fec81dfb-7d2c-42cf-82ce-60e57cf3da08
+		lineageTag: 3432bb36-a9be-4eea-be64-94068746143d
 		summarizeBy: none
 		sourceColumn: id_loja
 
@@ -13,7 +13,7 @@ table loja
 
 	column nome
 		dataType: string
-		lineageTag: 97d8d671-37ca-4421-9296-4a751c21760b
+		lineageTag: 2d8e9494-9c2f-434c-8b37-58b91b316033
 		summarizeBy: none
 		sourceColumn: nome
 
@@ -21,7 +21,7 @@ table loja
 
 	column cidade
 		dataType: string
-		lineageTag: fc1443ab-d7a9-43a9-9e8f-5557d11bea04
+		lineageTag: 92857686-2756-407d-905f-00b262152a93
 		summarizeBy: none
 		sourceColumn: cidade
 
@@ -31,10 +31,8 @@ table loja
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "loja.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_loja", Int64.Type}, {"nome", type text}, {"cidade", type text}}, "pt-BR")
+				    Fonte = CarregarTabela("loja"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_loja", Int64.Type}, {"nome", type text}, {"cidade", type text}}, "pt-BR")
 				in
 				    Tipos
 

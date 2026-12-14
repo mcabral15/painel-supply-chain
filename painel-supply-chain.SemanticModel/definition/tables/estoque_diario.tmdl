@@ -1,5 +1,5 @@
 table estoque_diario
-	lineageTag: 2aaa19fe-59ee-406c-84bb-e02177c99b25
+	lineageTag: 6cb7f6f6-aad1-4d42-a0ec-01fa21a4d456
 
 	measure 'Valor do Estoque' =
 			-- estoque é foto: pega só o último dia do período filtrado
@@ -9,12 +9,28 @@ table estoque_diario
 			)
 		formatString: R$ #,0
 		displayFolder: Estoque
-		lineageTag: 48ec1883-1f5f-4229-b4d2-0c56f685fcf4
+		lineageTag: 3c73b4c2-b7ad-420b-901a-0f9e85a303cb
+
+	measure 'Cobertura (dias)' =
+			-- quantos dias o saldo do último dia aguenta, pela média diária pedida nas 8 semanas anteriores
+			VAR UltimaData = MAX ( Calendario[Date] )
+			VAR Saldo =
+			    CALCULATE ( SUM ( estoque_diario[saldo_final] ), Calendario[Date] = UltimaData )
+			VAR MediaDiaria =
+			    CALCULATE (
+			        SUM ( pedido_loja[qtd_solicitada] ),
+			        DATESINPERIOD ( Calendario[Date], UltimaData, -56, DAY )
+			    ) / 56
+			RETURN
+			    DIVIDE ( Saldo, MediaDiaria )
+		formatString: 0
+		displayFolder: Estoque
+		lineageTag: a0952ba8-3b6d-4794-99e8-4caa52aaf867
 
 	column data
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 6aa35679-1dac-4a55-a513-1ca8d8d6246c
+		lineageTag: 9fedba8f-fb9a-4c01-bfcf-ab07ac0b02bb
 		summarizeBy: none
 		sourceColumn: data
 
@@ -26,7 +42,7 @@ table estoque_diario
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: dc18a07c-4865-4b96-bf64-041f414b5842
+		lineageTag: bd1e43f5-0456-4ae9-931e-2744f9fd5867
 		summarizeBy: none
 		sourceColumn: id_produto
 
@@ -35,7 +51,7 @@ table estoque_diario
 	column saldo_final
 		dataType: int64
 		formatString: 0
-		lineageTag: 92912bc2-5d05-4bde-bf3e-6f5ddcef5fe3
+		lineageTag: 0bdfa2a9-810e-4c69-8e11-697ebd4bbf25
 		summarizeBy: none
 		sourceColumn: saldo_final
 
@@ -45,10 +61,8 @@ table estoque_diario
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "estoque_diario.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Tipos = Table.TransformColumnTypes(SemBOM, {{"data", type date}, {"id_produto", Int64.Type}, {"saldo_final", Int64.Type}}, "pt-BR")
+				    Fonte = CarregarTabela("estoque_diario"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"data", type date}, {"id_produto", Int64.Type}, {"saldo_final", Int64.Type}}, "pt-BR")
 				in
 				    Tipos
 

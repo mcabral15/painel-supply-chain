@@ -1,20 +1,20 @@
 table pedido_compra
-	lineageTag: 5a0ac287-2abb-49d8-b647-a3d41069da39
+	lineageTag: ebec0e7e-4f44-4a5b-995b-768ecd3d8c2e
 
 	measure 'Pedidos Recebidos' = CALCULATE ( COUNTROWS ( pedido_compra ), NOT ISBLANK ( pedido_compra[data_recebimento] ) )
 		formatString: #,0
 		displayFolder: Fornecedores
-		lineageTag: be7607c4-2641-4190-b7e7-7b00113c47e7
+		lineageTag: 71926bbe-1904-4340-8ac8-f3783daf24c9
 
 	measure '% No Prazo' = DIVIDE ( SUM ( pedido_compra[No prazo] ), [Pedidos Recebidos] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Fornecedores
-		lineageTag: c0a75ac5-cd44-4231-802e-75ea1c5e2c0c
+		lineageTag: 7420d258-5f40-4c41-94e9-67c4b2efedf3
 
 	measure '% Completo' = DIVIDE ( SUM ( pedido_compra[Completo] ), [Pedidos Recebidos] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Fornecedores
-		lineageTag: f084bb62-93e8-4434-8a7b-492d42d76061
+		lineageTag: c119e4a1-6a86-4c11-b34f-97bfbe49240d
 
 	measure '% OTIF' =
 			-- no prazo E completo
@@ -24,7 +24,7 @@ table pedido_compra
 			)
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Fornecedores
-		lineageTag: c0855da5-a1cd-479e-8007-7b028fb83558
+		lineageTag: 60c8350d-bf0f-4257-90b4-bc0f09191424
 
 	measure 'Lead Time Médio (dias)' =
 			AVERAGEX (
@@ -33,18 +33,18 @@ table pedido_compra
 			)
 		formatString: 0.0
 		displayFolder: Fornecedores
-		lineageTag: e0146f25-1a7d-4809-bcf2-d0a6c4f17112
+		lineageTag: a8cfdf2c-b7de-4a7e-a064-d50ff9bd8b48
 
 	measure 'Atraso Médio (dias)' = AVERAGE ( pedido_compra[Dias de atraso] )
 		formatString: 0.0
 		displayFolder: Fornecedores
-		lineageTag: 667e0308-da40-480e-9b4c-f49cbeee0603
+		lineageTag: 8fa50973-5943-46ec-977c-5d794ce5c2be
 
 	column id_pedido
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 817d485f-909c-4911-bc3c-c51fbbdfe32e
+		lineageTag: 149b906d-b667-499b-af05-b7a963fef5e8
 		summarizeBy: sum
 		sourceColumn: id_pedido
 
@@ -52,7 +52,7 @@ table pedido_compra
 
 	column numero
 		dataType: string
-		lineageTag: 74c2880a-d2f6-491e-8a48-ffc460cfd027
+		lineageTag: 627a690f-2890-496e-9610-b91f2b5a33d9
 		summarizeBy: none
 		sourceColumn: numero
 
@@ -62,7 +62,7 @@ table pedido_compra
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 5d2db4fd-e6a5-431a-b03b-1f64177a3c45
+		lineageTag: 173ccc90-bf9b-4d3f-8356-06b5e5507e42
 		summarizeBy: none
 		sourceColumn: id_produto
 
@@ -71,7 +71,7 @@ table pedido_compra
 	column data_pedido
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: c50cfffd-c82c-4e78-834a-ba9e08c780c8
+		lineageTag: 118f01e8-8642-426c-96d5-849a15aeb8e6
 		summarizeBy: none
 		sourceColumn: data_pedido
 
@@ -82,14 +82,14 @@ table pedido_compra
 	column data_prevista
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: e4222ba2-e8e7-49b4-ac5e-cda956c0e05a
+		lineageTag: da213511-48b4-4141-9f3d-e47d78ecc1e3
 		summarizeBy: none
 		sourceColumn: data_prevista
 
 		variation Variação
 			isDefault
-			relationship: 7ddf819b-4592-4957-80ce-887f74c3eabc
-			defaultHierarchy: LocalDateTable_85b98783-64e6-4984-b33a-00554cdf29f2.'Hierarquia de datas'
+			relationship: 44b3847a-9e1b-4dae-b875-7dbb324583c5
+			defaultHierarchy: LocalDateTable_1430d0fe-8384-40e1-8d03-1d9866324493.'Hierarquia de datas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -98,14 +98,14 @@ table pedido_compra
 	column data_recebimento
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 85ffd23d-1959-4775-99bd-ab422f9ec326
+		lineageTag: 37b44569-db01-449f-9a1b-c8ebb5f5cad2
 		summarizeBy: none
 		sourceColumn: data_recebimento
 
 		variation Variação
 			isDefault
-			relationship: e0f88439-7d27-4016-91ec-837147d91581
-			defaultHierarchy: LocalDateTable_c95aa8d6-0c4a-4fc8-a105-352ed827f57b.'Hierarquia de datas'
+			relationship: 5a49e96c-359f-466d-92b2-ffd55c004bf1
+			defaultHierarchy: LocalDateTable_71a5158f-1e57-4103-80f1-8464cf2d81e9.'Hierarquia de datas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -114,7 +114,7 @@ table pedido_compra
 	column qtd_pedida
 		dataType: int64
 		formatString: 0
-		lineageTag: 43e76b8e-04d7-4446-8ce4-89ebe6d45117
+		lineageTag: 0a52322b-3c2e-4b3f-85ae-ec6953569637
 		summarizeBy: sum
 		sourceColumn: qtd_pedida
 
@@ -123,7 +123,7 @@ table pedido_compra
 	column qtd_recebida
 		dataType: int64
 		formatString: 0
-		lineageTag: 7e4ef1ca-c7c1-444a-bd8d-d303a0411ac5
+		lineageTag: f7f352c1-d736-45ae-872e-b3f41c3521c9
 		summarizeBy: sum
 		sourceColumn: qtd_recebida
 
@@ -131,7 +131,7 @@ table pedido_compra
 
 	column Situação
 		dataType: string
-		lineageTag: 19846c16-bf93-413c-bb68-fd96b76e3333
+		lineageTag: 7f52186e-7bec-4c63-b1a0-62605dc9cf36
 		summarizeBy: none
 		sourceColumn: Situação
 
@@ -140,7 +140,7 @@ table pedido_compra
 	column 'No prazo'
 		dataType: int64
 		formatString: 0
-		lineageTag: 9a00b266-1341-4f8a-ba6a-70371dbbd7a3
+		lineageTag: b7fe123f-dcc2-4276-8896-66ca7a43a260
 		summarizeBy: sum
 		sourceColumn: No prazo
 
@@ -149,7 +149,7 @@ table pedido_compra
 	column Completo
 		dataType: int64
 		formatString: 0
-		lineageTag: 68db3478-6f6e-42d8-aad8-a286e1d4e0c8
+		lineageTag: a8c7191a-4805-47c5-bb65-86098ffeabc2
 		summarizeBy: sum
 		sourceColumn: Completo
 
@@ -158,7 +158,7 @@ table pedido_compra
 	column 'Dias de atraso'
 		dataType: int64
 		formatString: 0
-		lineageTag: 6a35ede0-8da3-4b9b-8206-c7b459596dbc
+		lineageTag: c8fe1489-b130-4754-908a-2ca39e431ee1
 		summarizeBy: sum
 		sourceColumn: Dias de atraso
 
@@ -168,10 +168,8 @@ table pedido_compra
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "pedido_compra.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Vazios = Table.ReplaceValue(SemBOM, "", null, Replacer.ReplaceValue, {"data_recebimento", "qtd_recebida"}),
+				    Fonte = CarregarTabela("pedido_compra"),
+				    Vazios = Table.ReplaceValue(Fonte, "", null, Replacer.ReplaceValue, {"data_recebimento", "qtd_recebida"}),
 				    Tipos = Table.TransformColumnTypes(Vazios, {{"id_pedido", Int64.Type}, {"numero", type text}, {"id_produto", Int64.Type}, {"data_pedido", type date}, {"data_prevista", type date}, {"data_recebimento", type date}, {"qtd_pedida", Int64.Type}, {"qtd_recebida", Int64.Type}}, "pt-BR"),
 				    Situacao = Table.AddColumn(Tipos, "Situação", each if [data_recebimento] = null then "Em aberto" else "Recebido", type text),
 				    NoPrazo = Table.AddColumn(Situacao, "No prazo", each if [data_recebimento] = null then null else if [data_recebimento] <= [data_prevista] then 1 else 0, Int64.Type),

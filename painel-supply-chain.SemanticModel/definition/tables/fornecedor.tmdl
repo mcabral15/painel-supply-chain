@@ -1,11 +1,11 @@
 table fornecedor
-	lineageTag: 46eb8823-c4b2-43e5-aa27-1ccea4e23989
+	lineageTag: e86f3cf4-4ecd-428a-a3c2-5202ae37fda8
 
 	column id_fornecedor
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 5adcd470-14b7-4baf-9c2f-2a62c6297183
+		lineageTag: 48f542db-ced5-4ce9-b216-3321b192c3f5
 		summarizeBy: none
 		sourceColumn: id_fornecedor
 
@@ -13,7 +13,7 @@ table fornecedor
 
 	column nome
 		dataType: string
-		lineageTag: 9ef59a30-dd37-428b-af91-ba8c17fc4841
+		lineageTag: e8deddea-106e-4cfc-b573-bd1bb1186ece
 		summarizeBy: none
 		sourceColumn: nome
 
@@ -21,7 +21,7 @@ table fornecedor
 
 	column cidade
 		dataType: string
-		lineageTag: 5f76c00e-6d73-4f12-a9fa-8818d4b13e67
+		lineageTag: 8844da16-6cc8-4c0e-b0df-99a81b8b77c6
 		summarizeBy: none
 		sourceColumn: cidade
 
@@ -30,7 +30,7 @@ table fornecedor
 	column prazo_combinado
 		dataType: int64
 		formatString: 0
-		lineageTag: d1a35dfb-e069-493f-a28e-b5b609d5b98b
+		lineageTag: d28208e7-c155-4bf2-97dd-d741664980fc
 		summarizeBy: none
 		sourceColumn: prazo_combinado
 
@@ -40,10 +40,8 @@ table fornecedor
 		mode: import
 		source =
 				let
-				    Fonte = Csv.Document(File.Contents(PastaDados & "fornecedor.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
-				    SemBOM = Table.TransformColumnNames(Cabecalhos, each Text.Replace(_, "#(feff)", "")),
-				    Tipos = Table.TransformColumnTypes(SemBOM, {{"id_fornecedor", Int64.Type}, {"nome", type text}, {"cidade", type text}, {"prazo_combinado", Int64.Type}}, "pt-BR")
+				    Fonte = CarregarTabela("fornecedor"),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"id_fornecedor", Int64.Type}, {"nome", type text}, {"cidade", type text}, {"prazo_combinado", Int64.Type}}, "pt-BR")
 				in
 				    Tipos
 

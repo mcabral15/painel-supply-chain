@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["fornecedor","produto","loja","pedido_compra","pedido_loja","estoque_diario","PastaDados"]
+annotation PBI_QueryOrder = ["fornecedor","produto","loja","pedido_compra","pedido_loja","estoque_diario","PastaDados","Origem","ServidorMySQL","CarregarTabela"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -19,9 +19,9 @@ ref table pedido_compra
 ref table pedido_loja
 ref table estoque_diario
 ref table Calendario
-ref table DateTableTemplate_1de64a59-ba1d-429e-8fe4-a74126434965
-ref table LocalDateTable_85b98783-64e6-4984-b33a-00554cdf29f2
-ref table LocalDateTable_c95aa8d6-0c4a-4fc8-a105-352ed827f57b
+ref table DateTableTemplate_64d3a755-c7d5-4e31-ad29-0754af862f67
+ref table LocalDateTable_1430d0fe-8384-40e1-8d03-1d9866324493
+ref table LocalDateTable_71a5158f-1e57-4103-80f1-8464cf2d81e9
 
 ref cultureInfo pt-BR
 

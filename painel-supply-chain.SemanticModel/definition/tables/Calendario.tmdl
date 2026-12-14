@@ -1,12 +1,12 @@
 table Calendario
-	lineageTag: 5edcdb85-0c4c-47f6-aca5-08982bc0c3d2
+	lineageTag: 807eb721-0364-48e0-abe0-e42f789d1eeb
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: dd/mm/yyyy
-		lineageTag: bcf2ef15-46a9-466f-9e89-3e920810335d
+		lineageTag: ed86e779-87d1-4bb5-8aea-8e4b3c616930
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
@@ -16,7 +16,7 @@ table Calendario
 	column Ano
 		dataType: int64
 		formatString: 0
-		lineageTag: 54ce85d8-1702-40f0-8fec-390fea7c74b4
+		lineageTag: 04bbab02-9c7b-402c-aac6-005be6d9e6eb
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Ano]
@@ -27,7 +27,7 @@ table Calendario
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 8e20a256-12b5-45f5-b215-d72c9876add2
+		lineageTag: 7947e8a3-32d6-4df7-a65a-ba26c6d933a1
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Mes]
@@ -36,7 +36,7 @@ table Calendario
 
 	column 'Nome do mês'
 		dataType: string
-		lineageTag: a281c085-dd3c-450f-8951-5f84164b3043
+		lineageTag: 3852d8b8-cc4e-4019-9263-1ccc60c491a3
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Nome do mês]
@@ -46,7 +46,7 @@ table Calendario
 
 	column Ano-Mês
 		dataType: string
-		lineageTag: 9ba545f2-7ba2-4d29-ae13-1071d887a1d2
+		lineageTag: 503ddc1c-4f90-4000-a4eb-1f3c21f87c3a
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Ano-Mês]
@@ -64,5 +64,5 @@ table Calendario
 				    "Ano-Mês", FORMAT ( [Date], "yyyy-mm" )
 				)
 
-	annotation PBI_Id = d8b2a1baa2124776b5c8370efb0af533
+	annotation PBI_Id = 6534a424358f483a9fb72c4e7ddb4fd9
 
