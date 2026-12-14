@@ -12,6 +12,7 @@ Os indicadores são:
 - **Lead time**: quantos dias o fornecedor levou para entregar, comparado com o prazo combinado.
 - **Nível de serviço**: de tudo o que as lojas pediram, quanto o CD conseguiu mandar.
 - **Valor do estoque**: saldo do CD no fim de cada mês, multiplicado pelo custo.
+- **Cobertura**: quantos dias o saldo do último dia aguenta, usando a média do que as lojas pediram nas 8 semanas anteriores.
 
 Todos os dados são fictícios. Eles são gerados por um script com semente fixa, então sempre saem iguais.
 
@@ -105,6 +106,8 @@ Salvei o painel no formato de projeto do Power BI (`.pbip`) em vez de `.pbix`. A
 3. Se a pasta for diferente de `C:\portfolio\painel-supply-chain`, mude o parâmetro `PastaDados`: Página Inicial > Transformar dados > Editar parâmetros. Ele precisa apontar para a pasta `dados`, com a barra no final.
 4. Clique em **Atualizar**.
 
+Os dados vêm dos CSVs por padrão. Deixei também um parâmetro `Origem` (CSV ou MySQL) e um `ServidorMySQL`: com `Origem = MySQL` as mesmas consultas leem as tabelas do banco `supply_cafe`. Para isso o Power BI precisa do MySQL Connector/NET instalado, senão ele mostra um erro dizendo que não achou o provedor `MySql.Data`.
+
 **MySQL (opcional, para conferir os números)**
 
 ```sql
@@ -129,6 +132,10 @@ Para gerar os dados de novo: `python scripts/gerar_dados.py`.
 
 ![Estoque e lojas](prints/estoque-lojas.png)
 
+**Dica de ferramenta**: ao passar o mouse sobre um fornecedor no gráfico de OTIF aparece uma página pequena com o lead time, o atraso, o % no prazo e o % completo dele.
+
+![Dica de ferramenta](prints/dica-fornecedor.png)
+
 Conferi cada medida do painel com uma consulta no MySQL, e os números bateram:
 
 | Indicador | Power BI | MySQL |
@@ -139,6 +146,8 @@ Conferi cada medida do painel com uma consulta no MySQL, e os números bateram:
 | Nível de serviço às lojas | 97,3% | 97,3% |
 | Unidades não atendidas | 1.297 | 1.297 |
 | Valor do estoque em 30/11 | R$ 17 mil | R$ 17.213,50 |
+| Cobertura da CAP-003 em 30/11 | 11 dias | 11 dias |
+| Cobertura da CAP-005 em 30/11 | 1 dia | 1 dia |
 
 O que os dados mostram: o Café Vale Verde tem o pior OTIF, atrasa em média 2,2 dias e responde por 76% das unidades que faltaram nas lojas. Março foi o pior mês de atendimento, com 94,1%. Uma ação possível seria aumentar o estoque de segurança dos produtos desse fornecedor ou renegociar o prazo com ele.
 
@@ -149,9 +158,11 @@ O que os dados mostram: o Café Vale Verde tem o pior OTIF, atrasa em média 2,2
 - Quando usar coluna no Power Query (regra de cada linha, como "chegou no prazo") e quando usar medida DAX (conta que muda com o filtro).
 - Que estoque é uma foto: o valor do estoque não pode ser somado entre os dias, então a medida pega só o último dia do período.
 - Conferir os números do painel com SQL antes de confiar neles.
+- Usar `DATESINPERIOD` para olhar uma janela de dias para trás a partir da última data do filtro, que foi o que precisei para a cobertura.
+- Criar uma página do tipo dica de ferramenta e ligar ela a um visual.
 
 ## Próximos passos
 
-- Calcular a cobertura de estoque em dias dentro do Power BI (hoje ela só está no SQL).
-- Conectar o Power BI direto no MySQL em vez de usar os CSVs.
-- Adicionar uma dica de ferramenta com o lead time ao passar o mouse sobre o fornecedor.
+- Testar a origem MySQL de ponta a ponta depois de instalar o Connector/NET.
+- Criar uma meta de OTIF por fornecedor e mostrar quem ficou abaixo dela.
+- Separar a cobertura por loja, e não só pelo CD.
