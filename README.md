@@ -2,6 +2,10 @@
 
 Painel em Power BI que acompanha um centro de distribuição (CD) de uma rede fictícia de cafeterias, a Café Lumen. O CD compra de 5 fornecedores e abastece 4 lojas toda segunda-feira. O período vai de janeiro a novembro de 2026.
 
+![Visão geral do painel](prints/visao-geral.png)
+
+**Resultado principal:** o OTIF geral ficou em 58,4%, e 3 dos 5 fornecedores não bateram a meta. O pior deles, o Café Vale Verde, responde por 76% das unidades que faltaram nas lojas.
+
 ## Objetivo
 
 Trabalho com estoque e queria um projeto que mostrasse os dois lados da operação: o fornecedor entregando para o CD e o CD atendendo as lojas. A pergunta que o painel responde é simples: quando falta produto na loja, de onde vem o problema?
@@ -138,9 +142,7 @@ Para gerar os dados de novo: `python scripts/gerar_dados.py`. O saldo das lojas 
 
 ## Exemplos de resultado
 
-**Visão geral**
-
-![Visão geral](prints/visao-geral.png)
+A visão geral está na imagem do começo. O painel tem mais duas páginas e uma dica de ferramenta.
 
 **Fornecedores**
 
